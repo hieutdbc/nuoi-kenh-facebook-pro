@@ -115,11 +115,20 @@ class PostScheduler:
             )
             self.db.update_post(post["id"], status="pending", error_message="")
             try:
-                publisher.publish_post(
+                ok = publisher.publish_post(
                     post["id"],
                     headless=self.headless,
                     skip_safety=True,  # already checked above
                 )
+                try:
+                    from core.notify import notify
+
+                    if ok:
+                        notify("Đăng bài thành công", f"Post #{post['id']} đã publish")
+                    else:
+                        notify("Đăng bài thất bại", f"Post #{post['id']} — xem Nhật ký")
+                except Exception:  # noqa: BLE001
+                    pass
             except Exception as exc:  # noqa: BLE001
                 self.log.error(
                     f"Scheduled publish crashed for #{post['id']}: {exc}",

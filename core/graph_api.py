@@ -172,12 +172,13 @@ class GraphAPIClient:
         message: str,
         media_paths: list[str] | None = None,
         link: str = "",
+        scheduled_publish_time: int | None = None,
     ) -> dict:
         """
         Publish using official endpoints:
-        - 1 image → /photos
-        - multi image / video → message (+ first image as photo) best-effort
-        - text/link → /feed
+        - 1 image → /photos (immediate only; scheduled uses /feed text+link best-effort)
+        - multi image → unpublished photos + feed attached_media
+        - text/link → /feed (supports scheduled_publish_time unix)
         """
         media = [p for p in (media_paths or []) if p and Path(p).is_file()]
         images = [
@@ -191,11 +192,18 @@ class GraphAPIClient:
             if Path(p).suffix.lower() in {".mp4", ".mov", ".avi"}
         ]
 
-        if images and not videos and not link:
-            # Single photo with caption (most reliable official path)
+        # Native FB scheduling only reliably on /feed (text/link)
+        if scheduled_publish_time and not images and not videos:
+            return self.publish_text(
+                page_id,
+                message,
+                link=link,
+                scheduled_publish_time=scheduled_publish_time,
+            )
+
+        if images and not videos and not link and not scheduled_publish_time:
             if len(images) == 1:
                 return self.publish_photo(page_id, images[0], caption=message)
-            # Multiple photos: unpublished photos + feed with attached_media
             media_fbids = []
             for img in images[:10]:
                 res = self._request(
@@ -212,15 +220,17 @@ class GraphAPIClient:
             return self._request("POST", f"{page_id}/feed", data=data)
 
         if videos and not images:
-            # Video upload requires resumable protocol for large files;
-            # for small local files use /videos with file_url not always available.
-            # Fallback: post text notice + recommend manual video or browser mode.
             raise GraphAPIError(
                 "Video qua Graph API cần upload nâng cao. "
-                "Hãy đăng video bằng Facebook UI, hoặc bật chế độ browser (rủi ro cao hơn)."
+                "Hãy đăng video trên Facebook UI, hoặc tách caption text trước."
             )
 
-        return self.publish_text(page_id, message, link=link)
+        return self.publish_text(
+            page_id,
+            message,
+            link=link,
+            scheduled_publish_time=scheduled_publish_time,
+        )
 
 
 def test_page_token(token: str, page_id: str = "") -> dict[str, Any]:

@@ -1,23 +1,22 @@
-﻿# ðŸŒ± NuÃ´i KÃªnh Facebook Pro
+# Nuoi Kenh Facebook Pro
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Publish](https://img.shields.io/badge/publish-Graph%20API%20first-success.svg)](POLICY.md)
+[![Version](https://img.shields.io/badge/version-4.0.0%20Perfect-purple.svg)](CHANGELOG.md)
 
-**Local-first Â· Compliance-first Â· Meta Graph API**
+**Local-first · Compliance-first · Meta Graph API · Perfect Edition v4**
 
 > **Repo:** https://github.com/hieutdbc/nuoi-kenh-facebook-pro  
-> **Download ZIP:** dÃ¹ng nÃºt Code â†’ Download ZIP, hoáº·c tab [Releases](https://github.com/hieutdbc/nuoi-kenh-facebook-pro/releases)
+> **Releases / ZIP:** https://github.com/hieutdbc/nuoi-kenh-facebook-pro/releases
 
-Studio cháº¡y trÃªn mÃ¡y báº¡n Ä‘á»ƒ **nuÃ´i Fanpage bá»n vá»¯ng**: Ä‘iá»ƒm sá»©c khá»e, checklist ngÃ y, kho ná»™i dung, lá»‹ch Ä‘Äƒng an toÃ n, vÃ  **Ä‘Äƒng bÃ i qua Meta Graph API** (kÃªnh chÃ­nh thá»©c).
+Local studio to nurture Facebook **Pages** you own: onboarding, health score, checklist, **Caption Studio**, content bank, safe scheduler, backup/report, and **official Graph API** posting.
 
-Browser automation (Playwright) **máº·c Ä‘á»‹nh Táº®T** Ä‘á»ƒ háº¡n cháº¿ rá»§i ro vi pháº¡m chÃ­nh sÃ¡ch.
-
-> English: A local Streamlit app to nurture Facebook **Pages** you own â€” official Graph API posting, content calendar, health score, and hard safety limits. UI automation is optional and off by default. See `POLICY.md`.
+Browser automation is **OFF by default**. See `POLICY.md`.
 
 ---
 
-## Why v3 is safer
+## Why this is safer
 
 | Principle | Implementation |
 |-----------|----------------|
@@ -29,22 +28,24 @@ Browser automation (Playwright) **máº·c Ä‘á»‹nh Táº®T** Ä‘á»ƒ
 
 ---
 
-## Features
+## Features (v4 Perfect)
 
-- **Graph API publish** (text, link, 1â€“N photos)
-- **Channel health score** (0â€“100) + recommendations  
-- **Nurture modes**: Warm-up Â· Grow Â· Maintain Â· Recover  
-- **Daily checklist** (reply comments, prep content â€” manual engagement)  
-- **Content bank** + smart weekly schedule  
-- **Scheduler** with automatic defer when limits hit  
-- **Vietnamese UI** + Playbook 30 days  
-- **POLICY / SECURITY** docs for sharable open-source use  
+- **Onboarding wizard** (3-minute setup)
+- **Graph API publish** (text, link, photos; schedule text via API)
+- **Caption Studio** — offline polish + optional xAI / SpaceXAI rewrite
+- **Channel health score** (0–100) + recommendations
+- **Nurture modes**: Warm-up · Grow · Maintain · Recover
+- **Daily checklist** + content bank + smart schedule
+- **Dashboard Pro** — charts, quick actions, 14-day density
+- **Week calendar** + queue planner
+- **Backup / restore** + HTML weekly report
+- Vietnamese UI + Playbook + POLICY / SECURITY / MIT
 
 ---
 
 ## Quick start
 
-### Clone tá»« GitHub
+### Clone from GitHub
 
 ```bash
 git clone https://github.com/hieutdbc/nuoi-kenh-facebook-pro.git
@@ -71,54 +72,47 @@ Open **http://localhost:8501**
 ### Requirements
 
 - Python **3.10+**
-- Internet (for Graph API)
-- A Facebook **Page** you manage + Meta Developer app token
+- Internet (Graph API)
+- A Facebook **Page** you manage + Meta Developer Page Access Token
 
-Playwright/Chromium is **optional** (only if you later enable browser mode).
+Playwright/Chromium is **optional** (only if you enable browser mode later).
 
 ---
 
-## First-time setup (recommended path)
+## First-time setup (recommended)
 
-1. Create a free account row in **TÃ i khoáº£n / Graph API** (for organizing channels).  
-2. In [Meta for Developers](https://developers.facebook.com/) create an app, generate a **Page Access Token** with minimum scopes such as:
+1. Complete the **onboarding wizard** (or skip and configure manually).
+2. In [Meta for Developers](https://developers.facebook.com/) create an app and a **Page Access Token** with minimum scopes such as:
    - `pages_show_list`
    - `pages_read_engagement`
    - `pages_manage_posts`
-3. Add your Fanpage: **name**, **Graph Page ID**, **Page Access Token**.  
-4. Click test save â€” app validates token when possible.  
-5. Create a **NuÃ´i kÃªnh** profile (mode Warm-up if new).  
-6. Seed **Kho ná»™i dung** â†’ **Sinh lá»‹ch** â†’ keep **Scheduler** on while the PC runs.  
-7. Every day: complete **Checklist** (reply for real).  
-8. Weekly: enter Insights numbers â†’ recompute health score.
+3. Add Fanpage: name + Graph Page ID + token.
+4. Create a nurture channel (Warm-up if new).
+5. Use **Caption Studio** / content bank → smart schedule.
+6. Keep **Scheduler** on while the PC runs for due posts.
+7. Daily checklist (reply comments for real).
+8. Weekly: enter Insights → health score → export HTML report.
 
-Detailed policy: [`POLICY.md`](POLICY.md)  
-Sharing / GitHub: [`SHARE.md`](SHARE.md)  
-Security: [`SECURITY.md`](SECURITY.md)
+More: [`docs/GETTING_STARTED_VI.md`](docs/GETTING_STARTED_VI.md) · [`POLICY.md`](POLICY.md) · [`SHARE.md`](SHARE.md)
 
 ---
 
 ## Project layout
 
 ```text
-â”œâ”€â”€ app.py                 # Streamlit entry
-â”œâ”€â”€ config/settings.py     # Safe defaults (graph, browser off)
-â”œâ”€â”€ core/
-â”‚   â”œâ”€â”€ graph_api.py       # Official Meta Graph client
-â”‚   â”œâ”€â”€ publisher.py       # Graph-first router
-â”‚   â”œâ”€â”€ safety.py          # Rate / spacing / cooldown
-â”‚   â”œâ”€â”€ nurture.py         # Checklist + smart schedule
-â”‚   â”œâ”€â”€ health.py          # Health score
-â”‚   â”œâ”€â”€ scheduler.py       # Background due posts
-â”‚   â””â”€â”€ facebook.py        # Optional Playwright (discouraged)
-â”œâ”€â”€ models/database.py     # SQLite
-â”œâ”€â”€ ui/                    # Streamlit pages
-â”œâ”€â”€ POLICY.md              # Must-read compliance
-â”œâ”€â”€ SECURITY.md
-â”œâ”€â”€ LICENSE                # MIT
-â”œâ”€â”€ SHARE.md               # How to publish on GitHub / zip
-â”œâ”€â”€ install.bat / install.sh
-â””â”€â”€ run.bat / run.sh
+├── app.py                 # Streamlit entry (v4)
+├── config/settings.py     # Safe defaults
+├── core/
+│   ├── graph_api.py       # Meta Graph client
+│   ├── publisher.py       # Graph-first router
+│   ├── caption_studio.py  # Local + optional AI captions
+│   ├── backup.py / report.py
+│   ├── safety.py / nurture.py / health.py / scheduler.py
+│   └── facebook.py        # Optional Playwright (discouraged)
+├── ui/                    # Streamlit pages
+├── models/                # SQLite
+├── POLICY.md · SECURITY.md · LICENSE
+└── install.bat / run.bat / install.sh / run.sh
 ```
 
 ---
@@ -131,29 +125,25 @@ Security: [`SECURITY.md`](SECURITY.md)
 | `FB_BROWSER_ENABLED` | `0` | Enable Playwright path |
 | `FB_POLICY_BROWSER_ACK` | `0` | User acknowledged POLICY |
 | `FB_GRAPH_VERSION` | `v21.0` | Graph API version |
-
-UI **CÃ i Ä‘áº·t** can persist mode flags in local SQLite.
+| `XAI_API_KEY` | empty | Optional Caption Studio AI (xAI) |
 
 ---
 
 ## What this is NOT
 
-- Not a spam / growth-hacking bot  
-- Not a checkpoint bypass tool  
-- Not affiliated with Meta  
+- Not a spam / growth-hacking bot
+- Not a checkpoint bypass tool
+- Not affiliated with Meta
 
-Misuse can still violate Meta policies â€” **you** are responsible.
+You are responsible for content and compliance.
 
 ---
 
 ## Contributing & license
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md).  
-Licensed under **MIT** â€” [`LICENSE`](LICENSE).
-
----
+Licensed under **MIT** — [`LICENSE`](LICENSE).
 
 ## Changelog
 
 See [`CHANGELOG.md`](CHANGELOG.md).
-

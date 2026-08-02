@@ -1,9 +1,9 @@
-# Build a clean shareable zip without secrets / venv / local data
+﻿# Build a clean shareable zip without secrets / venv / local data
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 Set-Location $Root
 
-$Version = "3.0.0"
+$Version = "4.0.0"
 $Dist = Join-Path $Root "dist"
 $Stage = Join-Path $Dist "nuoi-kenh-facebook-pro-v$Version"
 $Zip = Join-Path $Dist "nuoi-kenh-facebook-pro-v$Version.zip"
@@ -42,3 +42,4 @@ Remove-Item $Stage -Recurse -Force
 
 Write-Host "Created: $Zip"
 Write-Host "Share this zip. Recipients run install.bat / install.sh"
+

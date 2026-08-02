@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pandas as pd
 import streamlit as st
@@ -18,6 +18,19 @@ def render_planner() -> None:
 
     st.subheader("📅 Hàng đợi & lịch đăng")
     st.caption("Theo dõi scheduled / published / failed. SafetyGuard có thể hoãn bài nếu vượt limit.")
+
+    # Week calendar strip
+    week_posts = db.list_posts(status="scheduled", limit=200)
+    days = [(datetime.now() + timedelta(days=i)) for i in range(7)]
+    cols = st.columns(7)
+    for i, d in enumerate(days):
+        key = d.strftime("%Y-%m-%d")
+        items = [p for p in week_posts if (p.get("scheduled_at") or "").startswith(key)]
+        with cols[i]:
+            st.markdown(f"**{d.strftime('%a %d/%m')}**")
+            st.caption(f"{len(items)} bài")
+            for p in items[:3]:
+                st.markdown(f"`#{p['id']}` {(p.get('caption') or '')[:28]}")
 
     f1, f2, f3 = st.columns(3)
     with f1:

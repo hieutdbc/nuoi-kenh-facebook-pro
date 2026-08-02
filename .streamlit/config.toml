@@ -7,7 +7,7 @@ font = "sans serif"
 
 [server]
 headless = true
-enableCORS = false
+# Keep XSRF on; do not disable CORS (incompatible with XSRF)
 enableXsrfProtection = true
 
 [browser]

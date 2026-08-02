@@ -66,5 +66,5 @@ POLICY_BROWSER_ACK = os.getenv("FB_POLICY_BROWSER_ACK", "0").strip() in (
 
 # App meta
 APP_TITLE = "Nuôi Kênh Facebook Pro"
-APP_VERSION = "3.0.0"
-APP_TAGLINE = "Compliance-first · Graph API · Local nurture studio"
+APP_VERSION = "4.0.0"
+APP_TAGLINE = "Perfect Edition · Graph API · Nurture · Caption Studio"
